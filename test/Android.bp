@@ -51,3 +51,35 @@ cc_test {
         ],
     },
 }
+
+cc_test {
+    name: "SonivoxErrorTest",
+    gtest: true,
+    test_suites: ["general-tests"],
+    auto_gen_config: true,
+
+    srcs: ["SonivoxErrorTest.cpp"],
+
+    static_libs: [
+        "libsonivox",
+    ],
+
+    shared_libs: [
+        "liblog",
+    ],
+
+    cflags: [
+        "-Werror",
+        "-Wall",
+    ],
+
+    host_supported: true,
+
+    sanitize: {
+        cfi: false,
+        misc_undefined: [
+            "unsigned-integer-overflow",
+            "signed-integer-overflow",
+        ],
+    },
+}

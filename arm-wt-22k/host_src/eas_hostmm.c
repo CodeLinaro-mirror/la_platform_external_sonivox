@@ -292,12 +292,15 @@ EAS_RESULT EAS_HWReadFile (EAS_HW_DATA_HANDLE hwInstData, EAS_FILE_HANDLE file, 
     count = file->size(file->handle) - file->filePos;
     if (n < count)
         count = n;
-    if (count < 0)
+    if (count <= 0)
       return EAS_EOF;
 
     /* copy the data to the requested location, and advance the pointer */
     if (count) {
         count = file->readAt(file->handle, pBuffer, file->filePos, count);
+        if (count < 0) {
+            return EAS_ERROR_FILE_READ_FAILED;
+        }
     }
     file->filePos += count;
     *pBytesRead = count;
